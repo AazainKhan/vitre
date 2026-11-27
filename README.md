@@ -1,6 +1,74 @@
+<div align="center">
+
 # VITRE
 
-An open-source, Apple TV–style home screen for Android TV, Google TV and Fire TV. It has liquid-glass surfaces, tvOS-like focus motion, folders, a featured "top shelf" from the services you use, and Apple's Aerial screensaver videos. It's built to stay smooth on a Fire TV Stick.
+**An Apple TV–style home screen for Android TV, Google TV and Fire TV.**<br>
+Liquid glass, tvOS focus motion, and screensavers worth leaving on. Built to stay smooth on a Fire TV Stick.
+
+[Install](#install) · [Features](#features) · [Performance](#performance) · [Releases](https://github.com/AazainKhan/vitre/releases)
+
+<img src="docs/media/focus.webp" alt="Moving focus along VITRE's dock: each app lifts with a spring and the top shelf crossfades to its poster" width="100%">
+
+<sub>Recorded on a Fire TV Stick 4K Max. Every clip on this page is a real screen capture, not a mock-up.</sub>
+
+</div>
+
+<br>
+
+| **72 ms** | **~⅔ the memory** | **0.0% idle CPU** |
+|:---:|:---:|:---:|
+| from a Home press to VITRE on screen | of Fire OS's own launcher | with VITRE in front and nothing happening |
+
+## Control Center
+
+A glass panel that drops in over whatever you're watching: Wi-Fi, Bluetooth, sleep timer, AirPlay, light and dark, and a one-press clean-up of background apps.
+
+<img src="docs/media/control-center.webp" alt="Control Center opening over the Home screen and focus moving between its tiles" width="100%">
+
+## Screensavers
+
+<table>
+<tr>
+<td width="50%"><img src="docs/media/aerials.webp" alt="Aerial screensaver: slow drone footage with the location in the corner" width="100%"><br><b>Aerials.</b> Apple's tvOS aerial videos in 1080p or 4K, cached for offline replay, with the place and the time.</td>
+<td width="50%"><img src="docs/media/ascii.webp" alt="ASCII art screensaver: an animated pixel-art waterfall drawn in text characters" width="100%"><br><b>ASCII art.</b> Animated scenes drawn in text characters, from downloadable packs with previews.</td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/media/aerials-music-still.webp" alt="Aerials with a small Now Playing card showing the track and progress" width="100%"><br><b>Now Playing, over anything.</b> A small glass card with the cover and progress floats over the screensaver while music plays.</td>
+<td width="50%"><img src="docs/media/nowplaying-full-still.webp" alt="Full-screen Now Playing: large square cover, title, artist, elapsed and remaining time" width="100%"><br><b>Full-screen Now Playing.</b> A sharp, lifted cover, the time left in the track, and the clock.</td>
+</tr>
+</table>
+
+### Music visualizers
+
+Six full-screen visualizers in the spirit of iTunes and Windows Media Player, drawn on the GPU and driven by whatever is playing. Each frame feeds the next, so the motion flows to the edges of the screen, and a bass hit lands on the frame you hear it. All six hold 30 fps on the stick, and nothing is drawn while the music is paused.
+
+<table>
+<tr>
+<td width="50%"><img src="docs/media/viz-ribbons.webp" alt="Ribbons visualizer: glowing coloured ribbons sweeping across the screen" width="100%"><br><b>Ribbons</b></td>
+<td width="50%"><img src="docs/media/viz-warp.webp" alt="Warp visualizer: kaleidoscope rings pulsing outward to the corners" width="100%"><br><b>Warp</b></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/media/viz-spectrum.webp" alt="Spectrum visualizer: rainbow spectrum bars folding into a wave" width="100%"><br><b>Spectrum</b></td>
+<td width="50%"><img src="docs/media/viz-tunnel.webp" alt="Tunnel visualizer: a colour tunnel streaming in from the edges" width="100%"><br><b>Tunnel</b></td>
+</tr>
+</table>
+
+<sub>Plus Grid and Scope. Settings → Screen Saver → Visualizer Style.</sub>
+
+## Features
+
+- **Liquid glass that's fast on cheap sticks.** Frosted panels, dock and folders without Android 12's blur APIs: one pre-blurred backdrop is mapped under every glass surface in a single GPU pass. Under 1% janky frames on a Fire TV Stick 4K.
+- **tvOS-style focus.** Spring lift and scale with tvOS's measured timing, a tilt in from the direction you pressed, soft shadows that lift with focus, labels under the focused app. Navigation sounds follow the system setting.
+- **A top shelf from the services you use.** The focused app fills the screen with its art, or a featured shelf from Stremio (no key), Netflix, Prime Video, Apple TV+, Disney+, Max or Hulu via TMDB, YouTube trending, or Plex On Deck. Selecting an item opens it in the right app.
+- **Continue Watching.** What you left halfway in your apps, with progress, on the top shelf. No root needed.
+- **Clean tiles for every app.** TV banners when an app has one; phone-only apps get a generated full-bleed tile from their icon.
+- **A Top Row of up to 6 apps** on a glass shelf, plus folders with a blurred backdrop. Move anything (Menu, or hold Select), hide apps, and pick custom icons from an image, the web, or any ADW/Nova icon pack.
+- **Set up from your phone.** Scan a QR code to type API keys, URLs or names on your phone. The form is served only on your local network, on a one-time link, while the panel is open.
+- **It really becomes Home.** On Google TV and Android TV it's a normal default home. On Fire TV, *Make VITRE the Only Home* switches the stock home off without root, with a crash safety net and one button to put it back.
+- **Burn-in care.** The clock, status bar and shelf fade when idle, and the screen drifts a few pixels each minute.
+- **Wallpapers and widgets.** Gradients, your own images or a web image (separate light and dark); clock, weather (Open-Meteo, no key) and Now Playing from any media app.
+- **Accessibility.** Reduce Motion and Reduce Transparency (following the system by default), 10-foot type sizes, labelled controls.
+- **Updates and backups.** A quiet weekly check against GitHub Releases that verifies the download before it asks to install, and backup and restore of your layout and settings.
 
 ## Performance
 
@@ -21,28 +89,8 @@ Method: PSS read from `dumpsys meminfo <pkg> | grep 'TOTAL PSS'` once the launch
 for 30+ seconds (both settle well below their first-sample values, so the settling matters); cold start after
 `am force-stop`, timed with `am start -W`; CPU from `/proc/<pid>/stat` over a 15-second window in the foreground. The
 stock launcher was started directly rather than made the default home, so no device state changed to measure it.
-
-## Features
-
-- **Liquid glass that's fast on cheap sticks.** Frosted panels, dock and folders without Android 12's blur APIs: one pre-blurred backdrop is mapped under every glass surface in a single GPU pass. Measured on a Fire TV Stick 4K (2nd gen): under 1% janky frames, roughly 0% CPU when idle.
-- **tvOS-style focus.** Spring lift and scale with tvOS 27's measured timing, a tilt in from the direction you pressed, soft shadows that lift with focus, labels under the focused app. Navigation sounds follow the system setting.
-- **Clean tiles for every app.** TV banners are used when an app has one. Phone-only apps get a generated full-bleed tile from their icon, so nothing looks like a stray square.
-- **Top Row (dock) of up to 6 apps** on a glass shelf, plus folders with a blurred backdrop and rename. Rearrange anything (Menu or hold Select → Move), hide apps, and pick custom icons (image file, web image, or any ADW/Nova icon pack).
-- **Featured shelf from the source you choose:**
-  - Stremio (Cinemeta, no key needed)
-  - Netflix, Prime Video, Apple TV+, Disney+, Max or Hulu via TMDB (your free key)
-  - YouTube trending (your key)
-  - Plex On Deck (sign in with plex.tv/link)
-
-  Selecting an item opens it in the matching app.
-- **Set up from your phone.** Scan a QR code and type API keys, URLs or names on your phone instead of with the remote. The form is served only on your local network, on a one-time link, while the panel is open.
-- **Aerial screensaver.** Apple's tvOS Aerial videos (1080p or 4K HEVC), cached for offline replay, with location and time. Works as a system screensaver on Android TV and Google TV. Fire OS only allows Amazon's screensavers, so there's also "Start Aerials on Home after N minutes".
-- **Burn-in care.** The clock, status bar and featured shelf fade when idle, and the screen drifts a few pixels each minute.
-- **Wallpapers.** Built-in gradients, any image on the device, or a web image, with separate light and dark wallpapers.
-- **Widgets.** Clock, weather (Open-Meteo, no key), and Now Playing from any media app.
-- **Accessibility.** Reduce Motion and Reduce Transparency (following the system's animation and high-contrast settings by default), 10-foot type sizes, labelled controls.
-- **Home button.** Registers as Home for Android TV, Google TV and Fire OS, with an optional fallback that brings VITRE back when the stock launcher opens.
-- **In-app updates** from GitHub Releases. **Backup and restore** of your layout and settings.
+The Home-press time is the median of 10 presses with VITRE already running, from the remote's key event (kernel
+timestamp) to VITRE's first frame.
 
 ## Install
 
@@ -60,6 +108,7 @@ Prefer doing it by hand? Download the latest APK from [Releases](https://github.
 
 - **Google TV / Android TV:** Settings → Home Button → *Make VITRE the Default*.
 - **Fire TV:** Fire OS has no default-launcher picker. Either:
+  - Settings → Home Button → *Make VITRE the Only Home* (no root: VITRE switches the stock home off through the TV's own debugging connection, and *Restore the Original Home* puts it back), or
   - turn on *Home Button Takeover* in Settings (an accessibility service that only watches for the stock launcher's window), or
   - from a computer:
 
@@ -93,7 +142,7 @@ Two more switches live in the system settings: *Notification access* (Now Playin
 - **TV only.** The UI is built for a D-pad remote at 1080p (960×540 dp) in landscape. There is no touch or mouse support, so it isn't usable on phones or tablets.
 - **Some Google TV / Chromecast firmware** keeps its own launcher in front; VITRE may not be able to become the default there.
 - **Fire TV only features:** the Alexa and Smart Home tiles in Control Center, and the Amazon Appstore shortcuts, do nothing on other devices.
-- **Optional root features** (Continue Watching rows, Fire TV app art, memory tuning) appear only when the device is rooted and are off otherwise.
+- **Optional root features** (apps' own Continue Watching channels, Fire TV app art, memory tuning) appear only when the device is rooted and are off otherwise.
 - **Aerial videos** come from an undocumented Apple feed, and streaming availability from an unofficial JustWatch endpoint. Either can change or stop working without notice.
 - **English only** for now.
 
